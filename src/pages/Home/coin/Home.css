@@ -1,0 +1,179 @@
+/* --- Base Styles --- */
+.home {
+    padding: 0 5%;
+    padding-bottom: 100px;
+    /* Subtle entry animation for the whole page */
+    animation: fadeIn 1.2s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Hero Section --- */
+.hero {
+    max-width: 700px;
+    margin: 100px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 30px;
+}
+
+.hero h1 {
+    font-size: max(4.5vw, 40px);
+    background: linear-gradient(to right, #fff, #7927ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+
+.hero p {
+    width: 80%;
+    color: #e3e3e3;
+    line-height: 1.6;
+    font-size: 18px;
+}
+
+/* --- Animated Search Bar --- */
+.hero form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: white;
+    padding: 6px;
+    border-radius: 50px; /* Modern rounded look */
+    width: 90%;
+    max-width: 500px;
+    justify-content: space-between;
+    box-shadow: 0px 10px 25px rgba(121, 39, 255, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.hero form:focus-within {
+    transform: scale(1.03); /* Subtle pop on focus */
+}
+
+.hero input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    padding-left: 20px;
+    color: #333;
+}
+
+.hero button {
+    background: #7927ff;
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.hero button:hover {
+    background: #5d1acc;
+    letter-spacing: 1px;
+}
+
+/* --- Crypto Table (Glassmorphism) --- */
+.crypto-table {
+    max-width: 900px;
+    margin: 60px auto;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px); /* Modern blur effect */
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.table-layout {
+    display: grid;
+    grid-template-columns: 0.5fr 2fr 1fr 1fr 1.5fr;
+    padding: 18px 25px;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: 0.2s;
+}
+
+.table-layout p {
+    font-size: 15px;
+}
+
+.table-layout:first-child {
+    font-weight: 700;
+    background: rgba(121, 39, 255, 0.1);
+    border-bottom: 1px solid rgba(121, 39, 255, 0.3);
+}
+
+/* Hover Animation for Rows */
+.table-layout:not(:first-child):hover {
+    background: rgba(255, 255, 255, 0.07);
+    transform: translateX(5px); /* Professional slide effect */
+    cursor: pointer;
+}
+
+.table-layout div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.table-layout img {
+    width: 35px;
+    filter: drop-shadow(0 0 5px rgba(255,255,255,0.2));
+}
+
+/* --- Value Styling --- */
+.green { color: #00ff40; text-align: right; }
+.red { color: #ff4d4d; text-align: right; }
+
+.table-layout p:nth-child(3),
+.table-layout p:nth-child(4),
+.table-layout p:nth-child(5) {
+    text-align: right;
+}
+
+/* --- FULL RESPONSIVENESS (Media Queries) --- */
+
+@media (max-width: 850px) {
+    .table-layout {
+        grid-template-columns: 0.5fr 2fr 1fr 1.5fr; /* Drop 24h Change */
+        padding: 15px 20px;
+    }
+    .table-layout p:nth-child(4) { display: none; }
+}
+
+@media (max-width: 600px) {
+    .hero { margin: 60px auto; }
+    .hero h1 { font-size: 32px; }
+    .hero p { width: 100%; font-size: 15px; }
+    
+    .table-layout {
+        grid-template-columns: 0.5fr 2fr 1fr; /* Drop Market Cap */
+        padding: 12px 15px;
+    }
+    .table-layout p:nth-child(5) { display: none; }
+    
+    .table-layout p { font-size: 13px; }
+    .table-layout img { width: 28px; }
+}
+
+@media (max-width: 450px) {
+    .hero form {
+        padding: 4px;
+    }
+    .hero button {
+        padding: 10px 20px;
+        font-size: 12px;
+    }
+    .hero input {
+        font-size: 14px;
+        padding-left: 10px;
+    }
+}
